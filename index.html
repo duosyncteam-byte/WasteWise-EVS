@@ -503,6 +503,36 @@ footer p {
   .quiz-box { padding: 20px; }
   .process { grid-template-columns: 1fr 1fr; }
 }
+/* Always-visible mobile navigation */
+@media(max-width:850px) {
+  .menu-btn {
+    display: none !important;
+  }
+
+  nav {
+    display: flex !important;
+    position: static !important;
+    width: 100%;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 0;
+    gap: 10px 15px;
+    box-shadow: none;
+    background: white;
+  }
+
+  nav a {
+    font-size: 11px;
+    padding: 4px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
 </style>
 </head>
 
