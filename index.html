@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="WASTEWISE is an educational website about environmental pollution, waste management, public health and sustainable living.">
+<title>WASTEWISE | A Cleaner Tomorrow Starts Today</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --forest: #123d2b;
+  --green: #236b45;
+  --leaf: #3e8b58;
+  --mint: #e8f4e9;
+  --light: #f6faf5;
+  --cream: #fffdf7;
+  --text: #263b30;
+  --muted: #64766a;
+  --gold: #d9aa55;
+  --white: #ffffff;
+  --shadow: 0 12px 35px rgba(24,65,42,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--light);
+  line-height: 1.75;
+}
+
+a { text-decoration: none; color: inherit; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 15px rgba(0,0,0,.05);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: auto;
+  min-height: 76px;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  color: var(--forest);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.logo span { color: var(--leaf); }
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+nav {
+  display: flex;
+  gap: 19px;
+  align-items: center;
+}
+
+nav a {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  transition: .2s;
+}
+
+nav a:hover { color: var(--leaf); }
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: var(--mint);
+  color: var(--forest);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 590px;
+  background:
+    linear-gradient(90deg, rgba(10,43,29,.94), rgba(14,58,38,.78)),
+    url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85') center/cover;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 1200px;
+  width: 100%;
+  margin: auto;
+  padding: 85px 25px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #d7edbd;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 30px;
+  padding: 7px 15px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: 1.12;
+  max-width: 760px;
+  margin: 25px 0;
+}
+
+.hero h1 span { color: #b8e58d; }
+
+.hero p {
+  max-width: 620px;
+  color: #e1ede4;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  background: #a9d982;
+  color: #173d29;
+  border-radius: 7px;
+  padding: 13px 22px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.6);
+  color: white;
+  background: transparent;
+  margin-left: 10px;
+}
+
+section {
+  padding: 85px 22px;
+  scroll-margin-top: 75px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: auto;
+}
+
+.section-tag {
+  color: var(--leaf);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 43px);
+  color: var(--forest);
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 780px;
+  margin-bottom: 35px;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.intro-image {
+  width: 100%;
+  min-height: 350px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.highlight {
+  background: var(--mint);
+  padding: 22px;
+  border-left: 4px solid var(--leaf);
+  border-radius: 5px;
+  margin-top: 22px;
+}
+
+.highlight strong { color: var(--forest); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid #eaf0e8;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #a6cda9;
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 17px;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card ul {
+  padding-left: 18px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.soft { background: #edf5ed; }
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.process-item {
+  text-align: center;
+  background: white;
+  border-radius: 10px;
+  padding: 22px 12px;
+  box-shadow: var(--shadow);
+}
+
+.process-item .number {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  margin: 0 auto 12px;
+  font-weight: 800;
+}
+
+.process-item h3 {
+  font-size: 14px;
+  color: var(--forest);
+}
+
+.process-item p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.info-panel {
+  background: white;
+  padding: 27px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.info-panel h3 {
+  color: var(--forest);
+  margin-bottom: 13px;
+}
+
+.info-panel p, .info-panel li {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.info-panel ul { padding-left: 20px; }
+
+.health-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.health-item {
+  background: var(--mint);
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.quote {
+  background: var(--forest);
+  color: white;
+  padding: 55px 25px;
+  text-align: center;
+}
+
+.quote p {
+  max-width: 800px;
+  margin: auto;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(23px,4vw,36px);
+  line-height: 1.4;
+}
+
+.quote span {
+  display: block;
+  margin-top: 15px;
+  color: #b8e58d;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.quiz-box {
+  max-width: 760px;
+  margin: auto;
+  background: white;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.question {
+  padding: 18px 0;
+  border-bottom: 1px solid #e8eee7;
+}
+
+.question h3 {
+  font-size: 15px;
+  color: var(--forest);
+  margin-bottom: 12px;
+}
+
+.question label {
+  display: block;
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.question input { margin-right: 8px; accent-color: var(--green); }
+
+.quiz-button {
+  background: var(--green);
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 7px;
+  font-weight: 700;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+#quiz-result {
+  margin-top: 18px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.references {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.references li {
+  margin: 12px 0 12px 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.references a {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+footer {
+  background: #0d2d20;
+  color: #d5e3d7;
+  padding: 40px 22px;
+  text-align: center;
+}
+
+footer strong {
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: white;
+}
+
+footer p {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.back-top {
+  display: inline-block;
+  margin-top: 18px;
+  color: #b8e58d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media(max-width:850px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 18px 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+
+  nav.show { display: flex; }
+  .menu-btn { display: block; }
+  .intro-grid, .two-col { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .process { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:520px) {
+  section { padding: 60px 17px; }
+  .hero { min-height: 530px; }
+  .hero-content { padding: 65px 20px; }
+  .hero p { font-size: 14px; }
+  .btn-outline { margin: 12px 0 0; }
+  .cards, .health-list { grid-template-columns: 1fr; }
+  .quiz-box { padding: 20px; }
+  .process { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="#home" class="logo">WASTE<span>WISE</span>
+      <small>ENVIRONMENTAL AWARENESS</small>
+    </a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+    <nav id="nav">
+      <a href="#home" onclick="closeMenu()">HOME</a>
+      <a href="#about" onclick="closeMenu()">ABOUT</a>
+      <a href="#waste" onclick="closeMenu()">TYPES OF WASTE</a>
+      <a href="#management" onclick="closeMenu()">MANAGEMENT</a>
+      <a href="#pollution" onclick="closeMenu()">POLLUTION</a>
+      <a href="#health" onclick="closeMenu()">PUBLIC HEALTH</a>
+      <a href="#quiz" onclick="closeMenu()">QUIZ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow">Learn • Reduce • Reuse • Recycle</span>
+    <h1>A Cleaner Planet Begins With <span>Us.</span></h1>
+    <p>
+      Explore the world of waste management, understand the effects of
+      environmental pollution, and discover practical ways to protect
+      public health and build a sustainable future.
+    </p>
+    <a class="btn" href="#about">EXPLORE THE WEBSITE ↓</a>
+    <a class="btn btn-outline" href="#management">LEARN ABOUT WASTE</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container intro-grid">
+    <div>
+      <div class="section-tag">01 / Understanding the issue</div>
+      <h2 class="section-title">Our Environment, Our Responsibility</h2>
+      <p>
+        The environment provides the air we breathe, the water we drink,
+        the food we consume and the natural resources that support life.
+        However, rapid urbanisation, industrial activities, population
+        growth and changing consumption patterns have increased the
+        pressure on natural systems.
+      </p>
+      <p>
+        One major challenge is the improper handling of waste. When
+        waste is thrown into open spaces, discharged into water bodies
+        or burned without proper controls, it can contaminate the
+        environment and create risks for people, animals and plants.
+      </p>
+      <p>
+        Waste management is the organised process of reducing, collecting,
+        segregating, transporting, processing and safely disposing of
+        waste. It helps conserve resources and reduces environmental
+        pollution.
+      </p>
+      <div class="highlight">
+        <strong>Why does WASTEWISE matter?</strong>
+        <p>
+          Awareness is the first step towards responsible action.
+          Understanding waste and pollution helps individuals and
+          communities make informed environmental decisions.
+        </p>
+      </div>
+    </div>
+    <img class="intro-image"
+      src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=85"
+      alt="Green forest landscape">
+  </div>
+</section>
+
+<section class="soft" id="waste">
+  <div class="container">
+    <div class="section-tag">02 / Know your waste</div>
+    <h2 class="section-title">Types of Waste</h2>
+    <p class="section-intro">
+      Waste can be classified according to its source, composition and
+      potential environmental or health risks. Correct identification
+      helps determine the appropriate method of handling and treatment.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">🗑️</div>
+        <h3>Solid Waste</h3>
+        <p>
+          Solid waste includes unwanted or discarded materials produced
+          by homes, shops, schools, offices and public places.
+        </p>
+        <ul>
+          <li>Food scraps and garden waste</li>
+          <li>Paper, cardboard and packaging</li>
+          <li>Glass, metals and plastics</li>
+        </ul>
+        <p><strong>Management:</strong> Segregation, composting, recycling and safe disposal.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🏥</div>
+        <h3>Biomedical Waste</h3>
+        <p>
+          Biomedical waste is generated during the diagnosis, treatment
+          or immunisation of humans and animals, and during related
+          healthcare activities.
+        </p>
+        <ul>
+          <li>Used dressings and contaminated materials</li>
+          <li>Laboratory waste</li>
+          <li>Discarded medicines and certain medical items</li>
+        </ul>
+        <p><strong>Management:</strong> Segregation at source, suitable containers, authorised treatment and safe disposal.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">⚠️</div>
+        <h3>Hazardous Waste</h3>
+        <p>
+          Hazardous waste may have properties that make it harmful to
+          human health or the environment, such as toxicity, corrosivity
+          or flammability.
+        </p>
+        <ul>
+          <li>Some industrial chemical residues</li>
+          <li>Used oils and certain solvents</li>
+          <li>Some contaminated materials</li>
+        </ul>
+        <p><strong>Management:</strong> Identification, safe storage, specialised treatment and authorised disposal.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">💻</div>
+        <h3>Electronic Waste (E-waste)</h3>
+        <p>
+          E-waste consists of discarded electrical and electronic
+          equipment and their components.
+        </p>
+        <ul>
+          <li>Old computers and mobile phones</li>
+          <li>Broken electronic appliances</li>
+          <li>Discarded circuit boards and cables</li>
+        </ul>
+        <p><strong>Management:</strong> Repair, reuse and authorised collection and recycling.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🏭</div>
+        <h3>Industrial Waste</h3>
+        <p>
+          Industrial waste is generated through manufacturing,
+          processing, construction and other industrial operations.
+        </p>
+        <ul>
+          <li>Production residues</li>
+          <li>Scrap materials and packaging</li>
+          <li>Industrial wastewater and sludge</li>
+        </ul>
+        <p><strong>Management:</strong> Waste minimisation, recovery, treatment and compliance with environmental requirements.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">💧</div>
+        <h3>Municipal Sludge</h3>
+        <p>
+          Sludge is a semi-solid material separated during wastewater
+          treatment. Its characteristics depend on the wastewater and
+          treatment process.
+        </p>
+        <ul>
+          <li>Primary treatment sludge</li>
+          <li>Biological treatment sludge</li>
+          <li>Treated sludge from treatment facilities</li>
+        </ul>
+        <p><strong>Management:</strong> Thickening, stabilisation, dewatering and appropriate disposal or beneficial use after assessment.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="management">
+  <div class="container">
+    <div class="section-tag">03 / From waste to resources</div>
+    <h2 class="section-title">Understanding Waste Management</h2>
+    <p class="section-intro">
+      Waste management involves a series of connected activities that
+      help prevent pollution, protect public health and reduce the
+      amount of waste sent for final disposal.
+    </p>
+
+    <div class="process">
+      <div class="process-item">
+        <div class="number">1</div>
+        <h3>Segregation</h3>
+        <p>Separate different waste types at the point of generation.</p>
+      </div>
+      <div class="process-item">
+        <div class="number">2</div>
+        <h3>Collection</h3>
+        <p>Collect and store waste using suitable systems.</p>
+      </div>
+      <div class="process-item">
+        <div class="number">3</div>
+        <h3>Transportation</h3>
+        <p>Move waste safely to appropriate facilities.</p>
+      </div>
+      <div class="process-item">
+        <div class="number">4</div>
+        <h3>Processing</h3>
+        <p>Recover materials, recycle or treat waste.</p>
+      </div>
+      <div class="process-item">
+        <div class="number">5</div>
+        <h3>Disposal</h3>
+        <p>Dispose of remaining waste in an environmentally sound manner.</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:35px">
+      <div class="info-panel">
+        <h3>Waste Segregation at Source</h3>
+        <p>
+          Segregation means separating waste into suitable categories
+          before it is mixed with other waste. It improves recycling,
+          makes treatment more effective and reduces contamination.
+        </p>
+        <ul>
+          <li><strong>Wet or biodegradable waste:</strong> Food scraps and suitable garden waste.</li>
+          <li><strong>Dry recyclable waste:</strong> Clean paper, cardboard, glass, metals and accepted plastics.</li>
+          <li><strong>Domestic hazardous waste:</strong> Items such as certain chemicals, paints and batteries, handled separately as required.</li>
+          <li><strong>Sanitary waste:</strong> Wrapped and handled according to local collection instructions.</li>
+        </ul>
+        <p>
+          Local municipal rules should always be followed because
+          collection categories and procedures can vary.
+        </p>
+      </div>
+
+      <div class="info-panel">
+        <h3>Important Waste Treatment Methods</h3>
+        <ul>
+          <li><strong>Composting:</strong> Controlled biological decomposition of suitable organic waste to produce a soil conditioner.</li>
+          <li><strong>Vermicomposting:</strong> Uses earthworms and microorganisms to process suitable biodegradable materials.</li>
+          <li><strong>Recycling:</strong> Converts recovered materials into usable products or raw materials.</li>
+          <li><strong>Anaerobic digestion:</strong> Microorganisms break down organic material in the absence of oxygen, producing biogas and digestate.</li>
+          <li><strong>Incineration:</strong> Controlled combustion of suitable waste in specialised facilities with emission controls.</li>
+          <li><strong>Sanitary landfill:</strong> Engineered disposal of residual waste with systems for environmental protection.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="pollution">
+  <div class="container">
+    <div class="section-tag">04 / Environmental challenges</div>
+    <h2 class="section-title">Environmental Pollution</h2>
+    <p class="section-intro">
+      Environmental pollution occurs when harmful substances or forms
+      of energy enter the environment and negatively affect natural
+      systems and living organisms. Pollution can affect air, water,
+      soil and the sound environment.
+    </p>
+    
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">🌫️</div>
+        <h3>Air Pollution</h3>
+        <p>
+          Air pollution is the presence of harmful gases, particles or
+          other contaminants in the atmosphere.
+        </p>
+        <p><strong>Sources:</strong> Vehicle emissions, industrial activities, fuel combustion, construction dust and open burning.</p>
+        <p><strong>Impacts:</strong> Respiratory and cardiovascular health problems, reduced visibility and
